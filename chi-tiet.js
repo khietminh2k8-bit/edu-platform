@@ -17,14 +17,14 @@ if (!kh) {
     danhSachBai += `
       <li>
         <a href="bai-hoc.html?khoa=${kh.id}&bai=${i}">
-          Bài ${i + 1}: ${kh.baiHoc[i]}
+          Bài ${i + 1}: ${kh.baiHoc[i].ten}
         </a>
       </li>`;
   }
 
   khung.innerHTML = `
     <div class="dau-trang-khoa-hoc">
-      <div class="anh-bia-lon">📚🍎</div>
+      <div class="anh-bia-lon">📚</div>
       <div>
         <h1>${kh.ten}</h1>
         <p class="giang-vien">Giảng viên: ${kh.giangVien}</p>
