@@ -1,8 +1,3 @@
-const khoaHoc = [
-  { id: 1, ten: "HTML cơ bản", giangVien: "Cô Lan", moTa: "Làm quen với cấu trúc trang web." },
-  { id: 2, ten: "Python nhập môn", giangVien: "Thầy Minh", moTa: "Bước đầu học lập trình với Python." },
-  { id: 3, ten: "JavaScript cơ bản", giangVien: "Cô Hoa", moTa: "Làm trang web biết tương tác." }
-];
 
 const danhSach = document.querySelector("#danh-sach-khoa-hoc");
 const oTen = document.querySelector("#o-ten");
@@ -10,8 +5,9 @@ const oGiangVien = document.querySelector("#o-giang-vien");
 const nutThem = document.querySelector("#nut-them");
 
 function hienThiThe(kh) {
-  const the = document.createElement("div");
+  const the = document.createElement("a");
   the.className = "the-khoa-hoc";
+  the.href = `khoa-hoc.html?id=${kh.id}`;
   the.innerHTML = `
     <div class="anh-bia">📚</div>
     <div class="thong-tin">
@@ -40,7 +36,8 @@ nutThem.addEventListener("click", function () {
     id: khoaHoc.length + 1,
     ten: ten,
     giangVien: giangVien,
-    moTa: "Khóa học mới."
+    moTa: "Khóa học mới.",
+    baiHoc: []
   };
   khoaHoc.push(khoaHocMoi);
   hienThiThe(khoaHocMoi);

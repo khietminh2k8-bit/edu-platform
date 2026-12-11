@@ -125,3 +125,72 @@ body {
   color: white;
   cursor: pointer;
 }
+
+/* Thẻ khóa học là liên kết */
+a.the-khoa-hoc {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Trang chi tiết */
+.quay-lai {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.dau-trang-khoa-hoc {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.anh-bia-lon {
+  width: 160px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+}
+
+.dau-trang-khoa-hoc h1 {
+  margin: 0 0 8px;
+}
+
+.giang-vien {
+  color: #64748b;
+}
+
+.danh-sach-bai {
+  list-style: none;
+  padding: 0;
+}
+
+.danh-sach-bai li {
+  margin-bottom: 8px;
+}
+
+.danh-sach-bai a {
+  display: block;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.danh-sach-bai a:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
