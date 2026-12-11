@@ -7,8 +7,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Chào mừng đến với nền tảng học tập</h1>
-  <div id="danh-sach-khoa-hoc"></div>
+  <header class="thanh-menu">
+    <a href="index.html" class="logo">EduPlatform</a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="#khoa-hoc">Khóa học</a>
+      <a href="#">Tài liệu</a>
+      <a href="#">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <section class="gioi-thieu">
+    <h1>Học mọi lúc, mọi nơi</h1>
+    <p>Khám phá các khóa học từ nhiều giảng viên tâm huyết</p>
+  </section>
+
+  <main class="noi-dung">
+    <h2 id="khoa-hoc">Khóa học nổi bật</h2>
+    <div id="danh-sach-khoa-hoc" class="luoi-khoa-hoc"></div>
+
+    <h2>Thêm khóa học (tạm thời)</h2>
+    <div class="form-them">
+      <input type="text" id="o-ten" placeholder="Tên khóa học">
+      <input type="text" id="o-giang-vien" placeholder="Tên giảng viên">
+      <button id="nut-them">Thêm khóa học</button>
+    </div>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
