@@ -1,10 +1,9 @@
 function layVideoId(chuoi) {
-  chuoi = chuoi.trim();
+  chuoi = (chuoi || "").trim();
   if (chuoi === "") {
     return "";
   }
 
-  // Nếu người dùng dán sẵn ID (11 ký tự, không có dấu chấm) thì dùng luôn
   if (chuoi.length === 11 && !chuoi.includes(".")) {
     return chuoi;
   }
@@ -12,12 +11,10 @@ function layVideoId(chuoi) {
   try {
     const url = new URL(chuoi);
 
-    // Dạng https://youtu.be/ID?si=...
     if (url.hostname === "youtu.be") {
       return url.pathname.slice(1);
     }
 
-    // Dạng https://www.youtube.com/watch?v=ID&list=...
     if (url.hostname.includes("youtube.com") && url.pathname === "/watch") {
       return url.searchParams.get("v") || "";
     }
@@ -32,26 +29,40 @@ const thamSo = new URLSearchParams(window.location.search);
 const idKhoa = Number(thamSo.get("khoa"));
 const chiSoBai = Number(thamSo.get("bai"));
 
-const kh = khoaHoc.find(function (k) {
-  return k.id === idKhoa;
-});
-
 const khung = document.querySelector("#bai-hoc");
 const lienKetQuayLai = document.querySelector("#lien-ket-quay-lai");
 
-if (!kh || !kh.baiHoc[chiSoBai]) {
-  khung.innerHTML = "<p>Không tìm thấy bài học này.</p>";
-} else {
-  const bai = kh.baiHoc[chiSoBai];
+async function taiBaiHoc() {
+  khung.innerHTML = "<p>Đang tải...</p>";
+
+  const { data: kh, error } = await db
+    .from("khoa_hoc")
+    .select("id, ten, bai_hoc(id, thu_tu, ten, video, tai_lieu(id, ten, link))")
+    .eq("id", idKhoa)
+    .order("thu_tu", { referencedTable: "bai_hoc" })
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    khung.innerHTML = "<p>Không tải được dữ liệu. Vui lòng thử lại.</p>";
+    return;
+  }
+
+  const danhSachBai = kh ? kh.bai_hoc : [];
+  const bai = danhSachBai[chiSoBai];
+
+  if (!kh || !bai) {
+    khung.innerHTML = "<p>Không tìm thấy bài học này.</p>";
+    return;
+  }
 
   document.title = bai.ten + " - " + kh.ten;
   lienKetQuayLai.href = `khoa-hoc.html?id=${kh.id}`;
   lienKetQuayLai.textContent = `← Quay lại ${kh.ten}`;
 
-  // Video: có videoId thì nhúng YouTube, chưa có thì hiện khung trống
-const videoId = layVideoId(bai.videoId);
-let htmlVideo = "";
-if (videoId) {
+  const videoId = layVideoId(bai.video);
+  let htmlVideo = "";
+  if (videoId) {
     htmlVideo = `
       <div class="khung-video">
         <iframe src="https://www.youtube.com/embed/${videoId}"
@@ -61,26 +72,24 @@ if (videoId) {
     htmlVideo = `<div class="khung-video khung-video-trong">Chưa có video cho bài này</div>`;
   }
 
-  // Tài liệu
   let htmlTaiLieu = "";
-  if (bai.taiLieu.length === 0) {
+  if (bai.tai_lieu.length === 0) {
     htmlTaiLieu = "<p>Chưa có tài liệu cho bài này.</p>";
   } else {
     htmlTaiLieu = '<ul class="danh-sach-tai-lieu">';
-    for (const tl of bai.taiLieu) {
+    for (const tl of bai.tai_lieu) {
       htmlTaiLieu += `<li><a href="${tl.link}" target="_blank">📄 ${tl.ten}</a></li>`;
     }
     htmlTaiLieu += "</ul>";
   }
 
-  // Nút bài trước / bài sau
   let htmlDieuHuong = "";
   if (chiSoBai > 0) {
     htmlDieuHuong += `<a class="nut-dieu-huong" href="bai-hoc.html?khoa=${kh.id}&bai=${chiSoBai - 1}">← Bài trước</a>`;
   } else {
     htmlDieuHuong += "<span></span>";
   }
-  if (chiSoBai < kh.baiHoc.length - 1) {
+  if (chiSoBai < danhSachBai.length - 1) {
     htmlDieuHuong += `<a class="nut-dieu-huong" href="bai-hoc.html?khoa=${kh.id}&bai=${chiSoBai + 1}">Bài sau →</a>`;
   }
 
@@ -92,3 +101,5 @@ if (videoId) {
     <div class="dieu-huong">${htmlDieuHuong}</div>
   `;
 }
+
+taiBaiHoc();
