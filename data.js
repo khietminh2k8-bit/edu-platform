@@ -16,7 +16,7 @@ const khoaHoc = [
     giangVien: "Thầy Minh",
     moTa: "Bước đầu học lập trình với Python.",
     baiHoc: [
-      { ten: "Cài đặt Python", videoId: "Sg4GMVMdOPo", taiLieu: [{ ten: "Hướng dẫn cài đặt (PDF)", link: "#" }] },
+      { ten: "Cài đặt Python", videoId: "https://www.youtube.com/watch?v=Sg4GMVMdOPo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT&index=1", taiLieu: [] },
       { ten: "Biến và kiểu dữ liệu", videoId: "", taiLieu: [] },
       { ten: "Vòng lặp và hàm", videoId: "", taiLieu: [] }
     ]

@@ -248,3 +248,46 @@ a.the-khoa-hoc {
   border-radius: 8px;
   text-decoration: none;
 }
+
+/* Màn hình nhỏ (điện thoại) */
+@media (max-width: 600px) {
+  .thanh-menu {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .thanh-menu nav a {
+    margin: 0 10px;
+    font-size: 14px;
+  }
+
+  .gioi-thieu {
+    padding: 40px 16px;
+  }
+
+  .gioi-thieu h1 {
+    font-size: 26px;
+  }
+
+  .noi-dung {
+    padding: 20px 16px;
+  }
+
+  .dau-trang-khoa-hoc {
+    padding: 16px;
+  }
+
+  .anh-bia-lon {
+    width: 100%;
+  }
+
+  .dieu-huong {
+    gap: 8px;
+  }
+
+  .nut-dieu-huong {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}

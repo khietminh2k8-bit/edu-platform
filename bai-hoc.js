@@ -1,3 +1,33 @@
+function layVideoId(chuoi) {
+  chuoi = chuoi.trim();
+  if (chuoi === "") {
+    return "";
+  }
+
+  // Nếu người dùng dán sẵn ID (11 ký tự, không có dấu chấm) thì dùng luôn
+  if (chuoi.length === 11 && !chuoi.includes(".")) {
+    return chuoi;
+  }
+
+  try {
+    const url = new URL(chuoi);
+
+    // Dạng https://youtu.be/ID?si=...
+    if (url.hostname === "youtu.be") {
+      return url.pathname.slice(1);
+    }
+
+    // Dạng https://www.youtube.com/watch?v=ID&list=...
+    if (url.hostname.includes("youtube.com") && url.pathname === "/watch") {
+      return url.searchParams.get("v") || "";
+    }
+  } catch (loi) {
+    // Chuỗi không phải link hợp lệ: bỏ qua
+  }
+
+  return "";
+}
+
 const thamSo = new URLSearchParams(window.location.search);
 const idKhoa = Number(thamSo.get("khoa"));
 const chiSoBai = Number(thamSo.get("bai"));
@@ -19,11 +49,12 @@ if (!kh || !kh.baiHoc[chiSoBai]) {
   lienKetQuayLai.textContent = `← Quay lại ${kh.ten}`;
 
   // Video: có videoId thì nhúng YouTube, chưa có thì hiện khung trống
-  let htmlVideo = "";
-  if (bai.videoId) {
+const videoId = layVideoId(bai.videoId);
+let htmlVideo = "";
+if (videoId) {
     htmlVideo = `
       <div class="khung-video">
-        <iframe src="https://www.youtube.com/embed/${bai.videoId}"
+        <iframe src="https://www.youtube.com/embed/${videoId}"
                 title="${bai.ten}" allowfullscreen></iframe>
       </div>`;
   } else {
