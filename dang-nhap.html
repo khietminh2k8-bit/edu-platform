@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - EduPlatform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="thanh-menu">
+    <a href="index.html" class="logo">EduPlatform</a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="index.html#khoa-hoc">Khóa học</a>
+      <a href="#">Tài liệu</a>
+      <a href="dang-nhap.html" id="lien-ket-dang-nhap">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <main class="noi-dung">
+    <div class="khung-dang-nhap">
+      <h1>Đăng nhập</h1>
+      <form id="form-dang-nhap">
+        <label for="o-email">Email</label>
+        <input type="email" id="o-email" required autocomplete="email">
+
+        <label for="o-mat-khau">Mật khẩu (ít nhất 6 ký tự)</label>
+        <input type="password" id="o-mat-khau" required minlength="6" autocomplete="current-password">
+
+        <button type="submit" id="nut-dang-nhap" class="nut-chinh">Đăng nhập</button>
+        <button type="button" id="nut-dang-ky" class="nut-phu">Tạo tài khoản mới</button>
+      </form>
+      <p id="thong-bao" class="thong-bao"></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth-menu.js"></script>
+  <script src="dang-nhap.js"></script>
+</body>
+</html>
