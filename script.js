@@ -1,8 +1,4 @@
-
 const danhSach = document.querySelector("#danh-sach-khoa-hoc");
-const oTen = document.querySelector("#o-ten");
-const oGiangVien = document.querySelector("#o-giang-vien");
-const nutThem = document.querySelector("#nut-them");
 
 function hienThiThe(kh) {
   const the = document.createElement("a");
@@ -12,36 +8,31 @@ function hienThiThe(kh) {
     <div class="anh-bia">📚</div>
     <div class="thong-tin">
       <h3>${kh.ten}</h3>
-      <p>Giảng viên: ${kh.giangVien}</p>
-      <p>${kh.moTa}</p>
+      <p>Giảng viên: ${kh.giang_vien}</p>
+      <p>${kh.mo_ta || ""}</p>
     </div>
   `;
   danhSach.appendChild(the);
 }
 
-for (const kh of khoaHoc) {
-  hienThiThe(kh);
-}
+async function taiKhoaHoc() {
+  danhSach.innerHTML = "<p>Đang tải...</p>";
 
-nutThem.addEventListener("click", function () {
-  const ten = oTen.value.trim();
-  const giangVien = oGiangVien.value.trim();
+  const { data, error } = await db
+    .from("khoa_hoc")
+    .select("*")
+    .order("id");
 
-  if (ten === "" || giangVien === "") {
-    alert("Vui lòng nhập đủ tên khóa học và giảng viên");
+  if (error) {
+    console.error(error);
+    danhSach.innerHTML = "<p>Không tải được dữ liệu. Vui lòng thử lại.</p>";
     return;
   }
 
-  const khoaHocMoi = {
-    id: khoaHoc.length + 1,
-    ten: ten,
-    giangVien: giangVien,
-    moTa: "Khóa học mới.",
-    baiHoc: []
-  };
-  khoaHoc.push(khoaHocMoi);
-  hienThiThe(khoaHocMoi);
+  danhSach.innerHTML = "";
+  for (const kh of data) {
+    hienThiThe(kh);
+  }
+}
 
-  oTen.value = "";
-  oGiangVien.value = "";
-});
+taiKhoaHoc();
