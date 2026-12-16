@@ -7,9 +7,9 @@ function hienThiThe(kh) {
   the.innerHTML = `
     <div class="anh-bia">📚</div>
     <div class="thong-tin">
-      <h3>${kh.ten}</h3>
-      <p>Giảng viên: ${kh.giang_vien}</p>
-      <p>${kh.mo_ta || ""}</p>
+      <h3>${thoatHtml(kh.ten)}</h3>
+      <p>Giảng viên: ${thoatHtml(kh.giang_vien)}</p>
+      <p>${thoatHtml(kh.mo_ta || "")}</p>
     </div>
   `;
   danhSach.appendChild(the);

@@ -60,13 +60,15 @@ async function taiBaiHoc() {
   lienKetQuayLai.href = `khoa-hoc.html?id=${kh.id}`;
   lienKetQuayLai.textContent = `← Quay lại ${kh.ten}`;
 
-  const videoId = layVideoId(bai.video);
+  const videoTho = layVideoId(bai.video);
+  const videoId = /^[A-Za-z0-9_-]{11}$/.test(videoTho) ? videoTho : "";
+  
   let htmlVideo = "";
   if (videoId) {
     htmlVideo = `
       <div class="khung-video">
         <iframe src="https://www.youtube.com/embed/${videoId}"
-                title="${bai.ten}" allowfullscreen></iframe>
+        title="${thoatHtml(bai.ten)}" allowfullscreen></iframe>
       </div>`;
   } else {
     htmlVideo = `<div class="khung-video khung-video-trong">Chưa có video cho bài này</div>`;
@@ -78,7 +80,12 @@ async function taiBaiHoc() {
   } else {
     htmlTaiLieu = '<ul class="danh-sach-tai-lieu">';
     for (const tl of bai.tai_lieu) {
-      htmlTaiLieu += `<li><a href="${tl.link}" target="_blank">📄 ${tl.ten}</a></li>`;
+      const link = linkAnToan(tl.link);
+      if (link === "#") {
+        htmlTaiLieu += `<li>📄 ${thoatHtml(tl.ten)} (chưa có link)</li>`;
+      } else {
+        htmlTaiLieu += `<li><a href="${thoatHtml(link)}" target="_blank" rel="noopener">📄 ${thoatHtml(tl.ten)}</a></li>`;
+      }
     }
     htmlTaiLieu += "</ul>";
   }
@@ -94,7 +101,7 @@ async function taiBaiHoc() {
   }
 
   khung.innerHTML = `
-    <h1>Bài ${chiSoBai + 1}: ${bai.ten}</h1>
+    <h1>Bài ${chiSoBai + 1}: ${thoatHtml(bai.ten)}</h1>
     ${htmlVideo}
     <h2>Tài liệu</h2>
     ${htmlTaiLieu}

@@ -35,7 +35,7 @@ async function taiChiTiet() {
     danhSachBai += `
       <li>
         <a href="bai-hoc.html?khoa=${kh.id}&bai=${i}">
-          Bài ${i + 1}: ${kh.bai_hoc[i].ten}
+          Bài ${i + 1}: ${thoatHtml(kh.bai_hoc[i].ten)}
         </a>
       </li>`;
   }
@@ -44,9 +44,9 @@ async function taiChiTiet() {
     <div class="dau-trang-khoa-hoc">
       <div class="anh-bia-lon">📚</div>
       <div>
-        <h1>${kh.ten}</h1>
-        <p class="giang-vien">Giảng viên: ${kh.giang_vien}</p>
-        <p>${kh.mo_ta || ""}</p>
+        <h1>${thoatHtml(kh.ten)}</h1>
+        <p class="giang-vien">Giảng viên: ${thoatHtml(kh.giang_vien)}</p>
+        <p>${thoatHtml(kh.mo_ta || "")}</p>
       </div>
     </div>
 

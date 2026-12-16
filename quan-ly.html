@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý khóa học - EduPlatform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="thanh-menu">
+    <a href="index.html" class="logo">EduPlatform</a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="index.html#khoa-hoc">Khóa học</a>
+      <a href="#">Tài liệu</a>
+      <a href="dang-nhap.html" id="lien-ket-dang-nhap">Đăng nhập</a>
+    </nav>
+  </header>
+
+  <main class="noi-dung">
+    <h1>Quản lý khóa học</h1>
+    <p id="trang-thai">Đang kiểm tra quyền truy cập...</p>
+
+    <div id="khung-quan-ly" hidden>
+      <h2>Thêm khóa học mới</h2>
+      <form id="form-them-khoa" class="khung-form">
+        <label for="o-ten-khoa">Tên khóa học</label>
+        <input type="text" id="o-ten-khoa" required maxlength="120">
+
+        <label for="o-giang-vien-khoa">Tên giảng viên hiển thị</label>
+        <input type="text" id="o-giang-vien-khoa" required maxlength="80">
+
+        <label for="o-mo-ta-khoa">Mô tả ngắn</label>
+        <textarea id="o-mo-ta-khoa" rows="3" maxlength="500"></textarea>
+
+        <button type="submit" id="nut-them-khoa" class="nut-chinh">Thêm khóa học</button>
+        <p id="thong-bao" class="thong-bao"></p>
+      </form>
+
+      <h2>Khóa học của tôi</h2>
+      <div id="danh-sach-quan-ly"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="auth-menu.js"></script>
+  <script src="quan-ly.js"></script>
+</body>
+</html>
